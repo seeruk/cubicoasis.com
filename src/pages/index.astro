@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ChunkGrid from '../components/ChunkGrid.astro';
 import { CopyButton } from '../components/CopyButton';
 import { ServerStatus } from '../components/ServerStatus';
+import { loadIcon } from '../lib/icons.ts';
 import { DOCS_NAV } from '../lib/nav.ts';
 
 const SERVER_ADDRESS = 'play.cubicoasis.com';
@@ -86,13 +87,25 @@ const SERVER_ADDRESS = 'play.cubicoasis.com';
       <div class="section-head">
         <h2 class="eyebrow">Everything in the docs</h2>
       </div>
-      <div class="doc-grid">
+      <div class="home-docs-grid">
         {DOCS_NAV.flatMap((group) =>
           group.items
             .filter((item) => item.href !== '/')
             .map((item) => (
-              <a href={item.href} class="doc-card">
-                <div class="doc-card-title">{item.title}</div>
+              <a href={item.href} class="doc-card doc-card-with-icon">
+                <div class="doc-card-head">
+                  <div class="doc-card-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="currentColor"
+                      shape-rendering="crispEdges"
+                      set:html={loadIcon(item.icon, item.iconFallback)}
+                    />
+                  </div>
+                  <div class="doc-card-title">{item.title}</div>
+                </div>
                 <p class="doc-card-desc">{item.description}</p>
               </a>
             )),
@@ -379,6 +392,63 @@ const SERVER_ADDRESS = 'play.cubicoasis.com';
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--text-subtle);
+  }
+
+  .home-docs-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  .home-docs-grid .doc-card-with-icon {
+    flex: 0 1 calc((100% - 3 * var(--space-3)) / 4);
+    min-width: 0;
+  }
+
+  @media (max-width: 1020px) {
+    .home-docs-grid .doc-card-with-icon {
+      flex-basis: calc((100% - 2 * var(--space-3)) / 3);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .home-docs-grid .doc-card-with-icon {
+      flex-basis: calc((100% - var(--space-3)) / 2);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .home-docs-grid .doc-card-with-icon {
+      flex-basis: 100%;
+    }
+  }
+
+  .doc-card-with-icon {
+    gap: 0.65rem;
+  }
+
+  .doc-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .doc-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  a.doc-card-with-icon:hover .doc-card-icon {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
   }
 
   @media (max-width: 720px) {

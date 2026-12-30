@@ -2,6 +2,8 @@ export interface NavItem {
   title: string;
   href: string;
   description: string;
+  icon: string;
+  iconFallback?: string;
 }
 
 export interface NavSection {
@@ -17,16 +19,22 @@ export const DOCS_NAV: NavSection[] = [
         title: 'Overview & Joining',
         href: '/',
         description: 'Address, version, game mode, access, and quick links.',
+        icon: 'island',
+        iconFallback: 'compass',
       },
       {
         title: "What's Different",
         href: '/whats-different/',
         description: 'Quick tour of how Cubic Oasis differs from stock Vanilla.',
+        icon: 'sparkles',
+        iconFallback: 'star',
       },
       {
         title: 'Client Mods',
         href: '/client-mods/',
         description: 'Optional client mods that pair well with the server.',
+        icon: 'puzzle',
+        iconFallback: 'download',
       },
     ],
   },
@@ -36,12 +44,16 @@ export const DOCS_NAV: NavSection[] = [
       {
         title: 'World & Locations',
         href: '/world/',
-        description: 'Central mushroom island, Nether roof hub, and map markers.',
+        description: 'Where to find shared hubs, shops, portals, and map markers.',
+        icon: 'map',
+        iconFallback: 'compass',
       },
       {
         title: 'Digest & Leaderboards',
         href: '/digest-and-leaders/',
-        description: 'Cubic Weekly Herald and the all-time and monthly leaderboards.',
+        description: 'How the weekly server digest and monthly/all-time rankings work.',
+        icon: 'trophy',
+        iconFallback: 'book',
       },
     ],
   },
@@ -51,12 +63,16 @@ export const DOCS_NAV: NavSection[] = [
       {
         title: 'Chat & Discord',
         href: '/chat/',
-        description: 'Chat formatting, nicknames, and the two-way Discord bridge.',
+        description: 'Formatting, nicknames, and how chat connects with Discord.',
+        icon: 'chat',
+        iconFallback: 'message',
       },
       {
         title: 'Voice & Audio',
         href: '/voice-and-audio/',
-        description: 'Proximity voice chat, sculk interaction, and custom audio.',
+        description: 'Optional proximity voice chat and custom in-game audio.',
+        icon: 'mic',
+        iconFallback: 'volume',
       },
     ],
   },
@@ -66,22 +82,30 @@ export const DOCS_NAV: NavSection[] = [
       {
         title: 'Building & Decoration',
         href: '/building/',
-        description: 'PropSwap, armour stands, item frames, paintings, and map art.',
+        description: 'Tools and tweaks for finer control when building and decorating.',
+        icon: 'tools',
+        iconFallback: 'home',
       },
       {
         title: 'Items & Crafting',
         href: '/items/',
-        description: 'Vanilla Tweaks recipes, shulkers, item text, axes, and elytras.',
+        description: 'Quality-of-life recipes, shulker shortcuts, and item tweaks.',
+        icon: 'chest',
+        iconFallback: 'box',
       },
       {
         title: 'Mobs & Villagers',
         href: '/mobs/',
-        description: 'Villager tweaks, mob drops, heads, phantoms, and despawning.',
+        description: 'Changes to villager trading, mob drops, and mob behaviour.',
+        icon: 'skull',
+        iconFallback: 'users',
       },
       {
         title: 'Survival, Farming & Travel',
         href: '/survival/',
-        description: 'Harvesting, sleep, AFK, Nether portals, and world tweaks.',
+        description: 'Everyday tweaks for farming, skipping nights, AFK, and getting around.',
+        icon: 'heart-container',
+        iconFallback: 'leaf',
       },
     ],
   },
@@ -92,16 +116,22 @@ export const DOCS_NAV: NavSection[] = [
         title: 'Settings & Seed',
         href: '/settings/',
         description: 'Non-default server properties, game rules, Carpet rules, and seed.',
+        icon: 'sliders',
+        iconFallback: 'wrench',
       },
       {
         title: 'Under the Hood',
         href: '/under-the-hood/',
         description: 'Performance, proxy, map, admin, and monitoring setup.',
+        icon: 'server',
+        iconFallback: 'cpu',
       },
       {
         title: 'Full Mod & Datapack List',
         href: '/mod-list/',
         description: 'Complete reference of every mod and datapack on the server.',
+        icon: 'list-box',
+        iconFallback: 'file',
       },
     ],
   },
