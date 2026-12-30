@@ -277,7 +277,6 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
     width: 28px;
     height: 28px;
     border-radius: 5px;
-    image-rendering: pixelated;
     display: block;
     flex-shrink: 0;
   }
@@ -294,6 +293,7 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
     gap: 0.35rem;
     padding: 0.35rem 0.68rem;
     border-radius: var(--radius-sm);
+    border: 1px solid transparent;
     font-size: 0.87rem;
     font-weight: 500;
     color: var(--text-muted);
