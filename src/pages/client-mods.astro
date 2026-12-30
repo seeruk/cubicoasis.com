@@ -25,6 +25,15 @@ import DocsLayout from '../layouts/DocsLayout.astro';
       </tr>
     </thead>
     <tbody>
+      <tr class="highlight-row">
+        <td>
+          <span class="featured-mod">
+            <span class="featured-pulse" aria-hidden="true" />
+            <a href="https://modrinth.com/mod/status" target="_blank" rel="noopener">Status</a>
+          </span>
+        </td>
+        <td>Especially handy in multiplayer: lets you set a <strong>No Sleep</strong> indicator so others know not to skip the night when you need it, plus a few other status icons.</td>
+      </tr>
       <tr>
         <td><a href="https://modrinth.com/plugin/zannaghs-armor-hider" target="_blank" rel="noopener">Armor Hider</a> / <a href="https://modrinth.com/mod/elytra-contrails-mod" target="_blank" rel="noopener">Elytra Trails</a> / <a href="https://modrinth.com/mod/elytra-trims" target="_blank" rel="noopener">Elytra Trims</a></td>
         <td>Client rendering support for hiding armour and seeing custom elytra visuals.</td>
@@ -60,10 +69,6 @@ import DocsLayout from '../layouts/DocsLayout.astro';
       <tr>
         <td><a href="https://modrinth.com/mod/skinshuffle" target="_blank" rel="noopener">SkinShuffle</a></td>
         <td>Lets you swap skins in game without restarting.</td>
-      </tr>
-      <tr>
-        <td><a href="https://modrinth.com/mod/status" target="_blank" rel="noopener">Status</a></td>
-        <td>Shows player availability/status icons (including "No Sleep").</td>
       </tr>
     </tbody>
   </table>
@@ -108,3 +113,54 @@ import DocsLayout from '../layouts/DocsLayout.astro';
     </tbody>
   </table>
 </DocsLayout>
+
+<style>
+  .highlight-row {
+    background: var(--accent-soft);
+  }
+
+  .featured-mod {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+    line-height: 1.2;
+    vertical-align: middle;
+  }
+
+  .featured-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #f2994a;
+    box-shadow: 0 0 0 0 rgba(242, 153, 74, 0.45);
+    animation: featured-ping 2s ease-out infinite;
+    flex-shrink: 0;
+    transform: translateY(0.5px);
+  }
+
+  @keyframes featured-ping {
+    0% {
+      box-shadow: 0 0 0 0 rgba(242, 153, 74, 0.45);
+    }
+    70% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .featured-pulse {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .prose tr.highlight-row {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+  }
+</style>
