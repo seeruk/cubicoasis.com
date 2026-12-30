@@ -13,15 +13,18 @@ import { buildFaviconDataUrl, loadIcon } from '../lib/icons.ts';
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = 'Documentation for the Cubic Oasis Minecraft server.',
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = title === 'Cubic Oasis' ? 'Cubic Oasis' : `${title} · Cubic Oasis`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://cubicoasis.com');
+const ogImageUrl = new URL('/server-icon.png', Astro.site ?? 'https://cubicoasis.com');
 const faviconIcon = loadIcon('island', 'compass');
 const faviconHref = buildFaviconDataUrl(faviconIcon);
 const currentPath =
@@ -41,14 +44,19 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#5cb4f2" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content="Cubic Oasis" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={new URL('/server-icon.png', Astro.site ?? 'https://cubicoasis.com')} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <script is:inline>
       (() => {
