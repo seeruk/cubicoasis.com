@@ -27,6 +27,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://cubicoas
 const ogImageUrl = new URL('/server-icon.png', Astro.site ?? 'https://cubicoasis.com');
 const faviconIcon = loadIcon('island', 'compass');
 const faviconHref = buildFaviconDataUrl(faviconIcon);
+const externalLinkIcon = loadIcon('external-link');
+const sunIcon = loadIcon('sun');
+const moonIcon = loadIcon('moon');
+const menuIcon = loadIcon('menu');
+const closeIcon = loadIcon('close');
 const currentPath =
   Astro.url.pathname === '/'
     ? '/'
@@ -74,8 +79,8 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
           <img
             src="/server-icon.png"
             alt=""
-            width="28"
-            height="28"
+            width="38"
+            height="38"
             class="brand-icon"
           />
           <span>Cubic Oasis</span>
@@ -87,11 +92,7 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
           </a>
           <a href="https://map.cubicoasis.com" class="nav-link" target="_blank" rel="noopener">
             <span>Live Map</span>
-            <svg class="ext-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 3h6v6" />
-              <path d="M10 14 21 3" />
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            </svg>
+            <svg class="ext-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" set:html={externalLinkIcon} />
           </a>
         </nav>
 
@@ -103,13 +104,8 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
             aria-label="Toggle colour theme"
             title="Toggle light / dark theme"
           >
-            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-            </svg>
-            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-            </svg>
+            <svg class="icon-sun" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" set:html={sunIcon} />
+            <svg class="icon-moon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" set:html={moonIcon} />
           </button>
           <button
             type="button"
@@ -119,12 +115,8 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
             aria-expanded="false"
             aria-controls="mobile-nav"
           >
-            <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-            <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
+            <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" set:html={menuIcon} />
+            <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" set:html={closeIcon} />
           </button>
         </div>
       </div>
@@ -147,11 +139,7 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
           <div class="mobile-nav-group mobile-nav-external">
             <a href="https://map.cubicoasis.com" class="mobile-nav-link mobile-nav-ext" target="_blank" rel="noopener">
               <span>Live Map</span>
-              <svg class="ext-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 3h6v6" />
-                <path d="M10 14 21 3" />
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              </svg>
+              <svg class="ext-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" set:html={externalLinkIcon} />
             </a>
           </div>
         </div>
@@ -274,9 +262,9 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
   }
 
   .brand-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 5px;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
     display: block;
     flex-shrink: 0;
   }
@@ -327,8 +315,8 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
   }
 
   .icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
     background: var(--bg-surface);

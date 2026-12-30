@@ -81,8 +81,8 @@
             dist,
             tone: pickTone(c, r),
             delay: skipIntro ? 0 : dist * 130 + jitter,
-            alpha: skipIntro ? 0.1 + hash(c + 5, r + 9) * 0.09 : 0,
-            target: 0.1 + hash(c + 5, r + 9) * 0.09,
+            alpha: skipIntro ? 0.18 + hash(c + 5, r + 9) * 0.14 : 0,
+            target: 0.18 + hash(c + 5, r + 9) * 0.14,
             shimmerTimer: 2200 + hash(c + 23, r + 7) * 5200,
           });
         }
@@ -93,8 +93,8 @@
       const light = document.documentElement.dataset.theme === 'light';
       return {
         tones: light ? TONES_LIGHT : TONES_DARK,
-        grid: light ? 'rgba(19, 28, 35, 0.045)' : 'rgba(238, 243, 247, 0.032)',
-        head: light ? 'rgba(19, 28, 35, 0.18)' : 'rgba(238, 243, 247, 0.2)',
+        grid: light ? 'rgba(19, 28, 35, 0.06)' : 'rgba(238, 243, 247, 0.05)',
+        head: light ? 'rgba(19, 28, 35, 0.28)' : 'rgba(238, 243, 247, 0.34)',
       };
     }
 
@@ -149,7 +149,7 @@
         if (!skipIntro && age < 190) {
           const pop = 1 - age / 190;
           ctx.fillStyle = pal.head;
-          ctx.globalAlpha = pop * 0.5;
+          ctx.globalAlpha = pop * 0.65;
           ctx.fillRect(ch.col * CELL, ch.row * CELL, size, size);
           ctx.globalAlpha = 1;
         }
@@ -157,7 +157,7 @@
         ch.shimmerTimer -= dt;
         if (ch.shimmerTimer <= 0) {
           ch.shimmerTimer = 2800 + Math.random() * 6500;
-          ch.target = 0.08 + Math.random() * 0.14;
+          ch.target = 0.14 + Math.random() * 0.22;
         }
 
         ch.alpha += (ch.target - ch.alpha) * Math.min(1, dt / 600);
@@ -203,8 +203,8 @@
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
-    mask-image: radial-gradient(ellipse 84% 86% at 50% 42%, black 20%, transparent 82%);
-    -webkit-mask-image: radial-gradient(ellipse 84% 86% at 50% 42%, black 20%, transparent 82%);
+    mask-image: radial-gradient(ellipse 88% 90% at 50% 42%, black 28%, transparent 88%);
+    -webkit-mask-image: radial-gradient(ellipse 88% 90% at 50% 42%, black 28%, transparent 88%);
   }
 
   #chunk-grid-canvas {
