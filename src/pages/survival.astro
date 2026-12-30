@@ -1,0 +1,74 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Survival, Farming & Travel"
+  section="Gameplay Changes"
+  description="Right-click harvesting, fast leaf decay, one-player sleep, AFK options, Nether portals, and survival rule tweaks."
+  lead="Everyday survival tweaks, farming shortcuts, sleep and AFK options, and a couple of Nether portal helpers."
+>
+  <h2>Farming &amp; Gathering</h2>
+  <ul>
+    <li>
+      <a href="https://modrinth.com/mod/rightclickharvest" target="_blank" rel="noopener">RightClickHarvest</a>: Right-click a mature crop with a hoe to harvest and replant
+      it in one go. It only harvests the block you click on and uses a small amount of hunger.
+    </li>
+    <li><a href="https://modrinth.com/mod/no-feather-trample" target="_blank" rel="noopener">No Feather Trample</a>: Boots enchanted with Feather Falling won't trample farmland.</li>
+    <li><strong>Fast Leaf Decay (datapack):</strong> Leaves clear quickly once a tree's logs are cut.</li>
+    <li><strong>Wood Stripper (datapack):</strong> Lets you put logs, wood, stems, hyphae, and bamboo blocks into a stonecutter to strip them more easily in bulk.</li>
+    <li><strong>More Effective Tools (datapack):</strong> Lets tools break more matching blocks efficiently.</li>
+  </ul>
+
+  <h2>Sleep &amp; AFK</h2>
+  <ul>
+    <li>
+      <strong>One-player sleep:</strong> Only one person needs to hop in bed to skip the night,
+      with chat messages from the <strong>Multiplayer Sleep</strong> datapack.
+      <ul>
+        <li><code>/trigger mpSleep</code> for options.</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://mods.seeruk.dev/mods/seers-afk/" target="_blank" rel="noopener">Seer's AFK</a>:{' '}
+      Marks idle players as <code>[AFK]</code> in the tab list after 5 minutes and leaves them out
+      of sleep checks.
+      <ul>
+        <li><code>/afk</code> to toggle it manually.</li>
+        <li>See its <a href="https://mods.seeruk.dev/mods/seers-afk/" target="_blank" rel="noopener">docs</a> for more.</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/unplugged_afk" target="_blank" rel="noopener">Unplugged AFK</a>: Use <code>/unplug</code> to leave your player AFK after
+      disconnecting (timeout's 36 hours; <code>/afk</code> is disabled in favour of Seer's AFK).
+      Damage isn't turned off while unplugged, so unplug somewhere safe!
+      <ul>
+        <li>See its <a href="https://modrinth.com/mod/unplugged_afk" target="_blank" rel="noopener">Modrinth page</a> for extra options.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>Travel &amp; World Tweaks</h2>
+  <ul>
+    <li>
+      <strong>Custom Nether Portals (datapack):</strong> Build Nether portals in custom shapes and
+      sizes using obsidian and crying obsidian, then light them normally.
+      <ul>
+        <li><code>/trigger cusNetPor</code> for help.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Nether Portal Coords (datapack):</strong> Converts your current coordinates between
+      the Overworld and the Nether.
+      <ul>
+        <li><code>/trigger nc_inOverworld</code> while standing at an Overworld portal to get the matching Nether coordinates.</li>
+        <li><code>/trigger nc_inNether</code> while in the Nether to get the matching Overworld coordinates.</li>
+      </ul>
+    </li>
+    <li><strong>Kill Empty Boats (datapack):</strong> Cleans up abandoned empty boats.</li>
+    <li><strong>No fire spread:</strong> Fire won't spread to nearby blocks.</li>
+    <li><strong>Full TNT drops:</strong> TNT drops 100% of broken blocks instead of losing some to decay.</li>
+    <li><a href="https://modrinth.com/mod/carpet" target="_blank" rel="noopener">Carpet</a> <code>lightningKillsDropsFix</code>: Stops lightning from instantly destroying the items dropped by mobs it kills.</li>
+    <li><a href="https://modrinth.com/mod/carpet" target="_blank" rel="noopener">Carpet</a> <code>fastRedstoneDust</code> (performance): Cuts down redstone dust lag while keeping standard timing.</li>
+  </ul>
+</DocsLayout>

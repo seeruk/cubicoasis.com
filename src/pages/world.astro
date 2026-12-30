@@ -1,0 +1,87 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="World & Locations"
+  section="The World"
+  description="Where to find the central mushroom island, Under a Rock, Under a Rack, Leaders Avenue, the Nether roof portal, resource zones, and Scry banner markers."
+  lead="Where the shared community spots are, and how to use the live map to find everything else."
+>
+  <div class="callout callout-info">
+    <div class="callout-title">Check the live map for markers</div>
+    <p>
+      Lots of shared areas and player builds have <strong>banner markers</strong> on{' '}
+      <a href="https://map.cubicoasis.com" target="_blank" rel="noopener">map.cubicoasis.com</a>,
+      so they're easy to find without keeping a big coordinate list here.
+    </p>
+  </div>
+
+  <h2>Central Mushroom Island</h2>
+  <p>
+    The central mushroom island's where the server's newspaper shops and monthly leaderboard
+    podiums live.
+  </p>
+
+  <div class="callout callout-nether">
+    <div class="callout-title">Getting here via the Nether roof</div>
+    <p>
+      There's a shared Nether portal straight to the central mushroom island on the{' '}
+      <strong>Nether roof</strong>, right in the middle of everyone else's portals.
+    </p>
+  </div>
+
+  <div class="doc-grid">
+    <div class="doc-card">
+      <div class="doc-card-title">Under a Rock</div>
+      <p class="doc-card-desc">
+        Where the latest issue of the <strong>Cubic Weekly Herald</strong> is currently available
+        to pick up, along with a shopkeeper stocking some of the most recent issues.
+      </p>
+      <div class="doc-card-meta">
+        <a href="/digest-and-leaders/" class="badge badge-accent">Digest details</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-card-title">Under a Rack</div>
+      <p class="doc-card-desc">
+        Directly opposite <em>Under a Rock</em>. Its shopkeeper currently sells older historic
+        back issues of the <strong>Cubic Weekly Herald</strong> if you've missed any.
+      </p>
+      <div class="doc-card-meta">
+        <a href="/digest-and-leaders/" class="badge badge-accent">Digest details</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-card-title">Leaders Avenue</div>
+      <p class="doc-card-desc">
+        Runs out from the mushroom island's Nether portal, displaying the current{' '}
+        <strong>monthly top 3</strong> mannequins on podium-style platforms.
+      </p>
+      <div class="doc-card-meta">
+        <a href="/digest-and-leaders/" class="badge badge-sand">Leaderboard details</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>Resource Zones</h2>
+  <p>
+    Resource zones are shown directly on{' '}
+    <a href="https://map.cubicoasis.com" target="_blank" rel="noopener">map.cubicoasis.com</a>{' '}
+    (powered by{' '}
+    <a href="https://mods.seeruk.dev/mods/seers-resource-zones/" target="_blank" rel="noopener">Seer's Resource Zones</a>).
+    Because zones can be added or reset over time, the map's always the best place to check where
+    they are. In game, you'll also get an action bar notice whenever you step into one so you know
+    anything built there will eventually be reset.
+  </p>
+  <p>
+    You can toggle zone borders in game with <code>/resourcezones borders on</code> (or{' '}
+    <code>off</code>). The optional{' '}
+    <a href="/client-mods/">client-side mod</a> dramatically improves the experience by replacing
+    particle outlines with crisp, translucent walls across your full render distance. See the{' '}
+    <a href="https://mods.seeruk.dev/mods/seers-resource-zones/" target="_blank" rel="noopener">Resource Zones docs</a>{' '}
+    for anything else.
+  </p>
+</DocsLayout>

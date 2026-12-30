@@ -1,0 +1,123 @@
+/* Design tokens for cubicoasis.com
+ * Structural tokens shared with mods.seeruk.dev, paired with a sky blue, grass, and sand palette.
+ */
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --container-max: 1180px;
+  --header-height: 60px;
+  --sidebar-width: 248px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Dark theme (default) */
+  --bg: #0e1317;
+  --bg-elevated: #131a20;
+  --bg-surface: #182027;
+  --bg-hover: #212b34;
+  --bg-header: rgba(14, 19, 23, 0.86);
+
+  --border: #28343e;
+  --border-strong: #394854;
+
+  --text: #eef3f7;
+  --text-muted: #9eb0bd;
+  --text-subtle: #6f8290;
+
+  /* Sky blue primary */
+  --accent: #5cb4f2;
+  --accent-hover: #73c1f6;
+  --accent-ink: #071926;
+  --accent-soft: rgba(92, 180, 242, 0.14);
+  --accent-border: rgba(92, 180, 242, 0.36);
+
+  /* Grass green & sand secondary accents */
+  --grass: #7ec262;
+  --grass-soft: rgba(126, 194, 98, 0.14);
+  --grass-border: rgba(126, 194, 98, 0.35);
+
+  --sand: #e2c07a;
+  --sand-soft: rgba(226, 192, 122, 0.14);
+  --sand-border: rgba(226, 192, 122, 0.35);
+
+  --gold: var(--sand);
+  --gold-soft: var(--sand-soft);
+  --gold-border: var(--sand-border);
+
+  --warn: #e2c07a;
+  --warn-soft: rgba(226, 192, 122, 0.14);
+  --danger: #e26b6b;
+  --danger-soft: rgba(226, 107, 107, 0.14);
+  --info: #5cb4f2;
+  --info-soft: rgba(92, 180, 242, 0.14);
+  --info-border: rgba(92, 180, 242, 0.36);
+  --success: #7ec262;
+  --success-soft: rgba(126, 194, 98, 0.14);
+  --success-border: rgba(126, 194, 98, 0.35);
+
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.48);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f3f7fa;
+  --bg-elevated: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-hover: #e7eff4;
+  --bg-header: rgba(243, 247, 250, 0.88);
+
+  --border: #d2dee6;
+  --border-strong: #b4c6d2;
+
+  --text: #131c23;
+  --text-muted: #4a5c68;
+  --text-subtle: #677b88;
+
+  /* Sky blue primary */
+  --accent: #1d75b8;
+  --accent-hover: #17619a;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(29, 117, 184, 0.1);
+  --accent-border: rgba(29, 117, 184, 0.32);
+
+  /* Grass green & sand secondary accents */
+  --grass: #3f7d29;
+  --grass-soft: rgba(63, 125, 41, 0.1);
+  --grass-border: rgba(63, 125, 41, 0.3);
+
+  --sand: #9c7221;
+  --sand-soft: rgba(196, 148, 52, 0.12);
+  --sand-border: rgba(196, 148, 52, 0.32);
+
+  --gold: var(--sand);
+  --gold-soft: var(--sand-soft);
+  --gold-border: var(--sand-border);
+
+  --warn: #9c7221;
+  --warn-soft: rgba(196, 148, 52, 0.12);
+  --danger: #b83737;
+  --danger-soft: rgba(184, 55, 55, 0.1);
+  --info: #1d75b8;
+  --info-soft: rgba(29, 117, 184, 0.1);
+  --info-border: rgba(29, 117, 184, 0.3);
+  --success: #3f7d29;
+  --success-soft: rgba(63, 125, 41, 0.1);
+  --success-border: rgba(63, 125, 41, 0.3);
+
+  --shadow-lg: 0 14px 34px rgba(17, 29, 38, 0.14);
+  color-scheme: light;
+}

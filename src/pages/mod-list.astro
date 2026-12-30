@@ -1,0 +1,230 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+
+interface Entry {
+  name: string;
+  version: string;
+  url?: string;
+  source?: string;
+}
+
+const MODS: Entry[] = [
+  { name: 'Almanac', version: '1.26.11.1', url: 'https://modrinth.com/mod/almanac' },
+  { name: 'AppleSkin', version: '3.0.10+mc26.4', url: 'https://modrinth.com/mod/appleskin', source: 'https://github.com/squeek502/AppleSkin' },
+  { name: 'Armor Hider', version: '0.17.0+26.4', url: 'https://modrinth.com/plugin/zannaghs-armor-hider', source: 'https://github.com/zannagh/armor-hider' },
+  { name: 'Armor Poser', version: '17.0.1', url: 'https://modrinth.com/mod/armor-poser', source: 'https://github.com/Mrbysco/armor-poser' },
+  { name: 'AudioPlayer', version: '2.5.2+26.4', url: 'https://modrinth.com/mod/audioplayer', source: 'https://github.com/henkelmax/audio-player' },
+  { name: 'Axes Are Weapons', version: '1.11.0', url: 'https://modrinth.com/mod/axes-are-weapons', source: 'https://github.com/Fourmisain/AxesAreWeapons' },
+  { name: 'Axiom', version: '6.2.1', url: 'https://modrinth.com/mod/axiom' },
+  { name: 'BadOptimizations', version: '3.0.3', url: 'https://modrinth.com/mod/badoptimizations/', source: 'https://github.com/imthosea/BadOptimizations/' },
+  { name: 'Balm', version: '26.4.0.3', url: 'https://modrinth.com/mod/balm', source: 'https://github.com/TwelveIterations/Balm' },
+  { name: 'Carpet Mod', version: '26.4.1+v261219', url: 'https://modrinth.com/mod/carpet', source: 'https://github.com/gnembon/fabric-carpet' },
+  { name: 'Chunky', version: '1.5.123', url: 'https://modrinth.com/plugin/chunky', source: 'https://github.com/pop4959/Chunky' },
+  { name: 'Cloth Config', version: '26.4.173', url: 'https://modrinth.com/mod/cloth-config', source: 'https://github.com/shedaniel/cloth-config' },
+  { name: 'Collective', version: '9.2', url: 'https://modrinth.com/mod/collective', source: 'https://github.com/Serilum/Collective' },
+  { name: 'Datapack Injector', version: '1.1.0+26.4', url: 'https://modrinth.com/mod/datapack-injector', source: 'https://github.com/henkelmax/datapack-injector' },
+  { name: 'Distant Horizons', version: '3.5.0', url: 'https://modrinth.com/mod/distanthorizons', source: 'https://gitlab.com/distant-horizons-team/distant-horizons/' },
+  { name: 'Elytra Contrails', version: '1.6.12-26.4', url: 'https://modrinth.com/mod/elytra-contrails-mod', source: 'https://github.com/dbrighthd/elytratrails' },
+  { name: 'Elytra Trims', version: '4.9.8', url: 'https://modrinth.com/mod/elytra-trims', source: 'https://codeberg.org/KikuGie/elytra-trims' },
+  { name: 'Eunomia', version: '0.3.19+26.4', url: 'https://modrinth.com/plugin/eunomia', source: 'https://github.com/zannagh/eunomia' },
+  { name: 'Fabric API', version: '0.170.1+26.4.1', url: 'https://modrinth.com/mod/fabric-api', source: 'https://github.com/FabricMC/fabric-api' },
+  { name: 'Fabric Language Kotlin', version: '1.14.4+kotlin.2.5.0', url: 'https://modrinth.com/mod/fabric-language-kotlin', source: 'https://github.com/FabricMC/fabric-language-kotlin' },
+  { name: 'FabricProxy Lite', version: '2.13.0', url: 'https://modrinth.com/mod/fabricproxy-lite', source: 'https://github.com/OKTW-Network/FabricProxy-Lite' },
+  { name: 'FerriteCore', version: '9.0.0', url: 'https://modrinth.com/mod/ferrite-core', source: 'https://modrinth.com/plugin/zannaghs-armor-hider' },
+  { name: 'Forge Config API Port', version: '26.4.4', url: 'https://modrinth.com/mod/forge-config-api-port', source: 'https://github.com/Fuzss/forge-config-api-port' },
+  { name: 'Image2Map', version: '0.16.0+26.4', url: 'https://modrinth.com/mod/image2map', source: 'https://github.com/TheEssem/Image2Map' },
+  { name: 'ItemSwapper', version: '1.0.0-beta.4', url: 'https://modrinth.com/plugin/itemswapper', source: 'https://github.com/tr7zw/ItemSwapper' },
+  { name: 'Jade', version: '26.4.3+fabric', url: 'https://modrinth.com/mod/jade', source: 'https://github.com/Snownee/Jade' },
+  { name: 'JamLib', version: '2.3.3+26.4.x', url: 'https://modrinth.com/mod/jamlib', source: 'https://github.com/JamCoreModding/jamlib' },
+  { name: 'Just Enough Items (JEI)', version: '32.5.0.18', url: 'https://modrinth.com/mod/jei', source: 'https://github.com/mezz/JustEnoughItems' },
+  { name: 'Krypton', version: '0.3.3', url: 'https://modrinth.com/mod/krypton', source: 'https://github.com/astei/krypton' },
+  { name: 'Ledger', version: '1.3.26', url: 'https://modrinth.com/mod/ledger', source: 'https://github.com/QuiltServerTools/Ledger' },
+  { name: 'LetMeDespawn', version: '1.26.11.1', url: 'https://modrinth.com/mod/lmd', source: 'https://github.com/frikinjay/let-me-despawn' },
+  { name: 'Lithium', version: '0.27.1+mc26.4', url: 'https://modrinth.com/mod/lithium', source: 'https://github.com/CaffeineMC/lithium-fabric' },
+  { name: 'Load My F***ing Tags', version: '1.1.2+26.1.2', url: 'https://modrinth.com/mod/lmft', source: 'https://github.com/Dragon-Seeker/LoadMyFuckingTags' },
+  { name: 'MezzConfig', version: '0.7.6', url: 'https://modrinth.com/mod/mezzconfig', source: 'https://github.com/mezz/MezzConfig' },
+  { name: 'No Air Check', version: '1.2' },
+  { name: 'No Chat Reports', version: '26.4-v2.22.0', url: 'https://modrinth.com/mod/no-chat-reports', source: 'https://github.com/Aizistral-Studios/No-Chat-Reports' },
+  { name: 'No Feather Trample', version: '1.4', url: 'https://modrinth.com/mod/no-feather-trample', source: 'https://github.com/Serilum/No-Feather-Trample' },
+  { name: 'Packet Fixer', version: '3.3.7', url: 'https://modrinth.com/mod/packet-fixer', source: 'https://github.com/TonimatasDEV/PacketFixer' },
+  { name: 'Peek', version: '1.6.2+26.4', url: 'https://modrinth.com/mod/peek', source: 'https://github.com/henkelmax/peek' },
+  { name: 'Phantom Spawning', version: '0.1.12', url: 'https://modrinth.com/mod/phantom-spawning', source: 'https://github.com/sakura-ryoko/phantom-spawning' },
+  { name: 'Placeholder API', version: '3.3.0+26.4', url: 'https://modrinth.com/mod/placeholder-api', source: 'https://github.com/Patbox/TextPlaceholderAPI' },
+  { name: 'Right Click Harvest', version: '4.7.2+26.4.x', url: 'https://modrinth.com/mod/rightclickharvest', source: 'https://github.com/JamCoreModding/right-click-harvest' },
+  { name: 'Runtime Hash Updater', version: '1.4.5', url: 'https://modrinth.com/mod/sha1runtime', source: 'https://github.com/robotmonkey1000/SHA1Runtime' },
+  { name: 'Scry', version: '0.1.3+26.4', url: 'https://mods.seeruk.dev/scry/', source: 'https://github.com/seeruk/scry' },
+  { name: "Seer's AFK", version: '0.2.0+26.4', url: 'https://mods.seeruk.dev/mods/seers-afk/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Chat", version: '0.2.0+26.4', url: 'https://mods.seeruk.dev/mods/seers-chat/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Core", version: '0.2.1+26.4', url: 'https://mods.seeruk.dev/mods/seers-core/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Digest", version: '0.2.2+26.4', url: 'https://mods.seeruk.dev/mods/seers-digest/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Discord", version: '0.2.2+26.4', url: 'https://mods.seeruk.dev/mods/seers-discord/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Disposal", version: '0.2.0+26.4', url: 'https://mods.seeruk.dev/mods/seers-disposal/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Item Text", version: '0.2.0+26.4', url: 'https://mods.seeruk.dev/mods/seers-item-text/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Leaders", version: '0.3.1+26.4', url: 'https://mods.seeruk.dev/mods/seers-leaders/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Leashables", version: '0.2.0+26.4', url: 'https://mods.seeruk.dev/mods/seers-leashables/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Metrics", version: '0.2.0+26.4', url: 'https://mods.seeruk.dev/mods/seers-metrics/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Metronome", version: '0.2.0+26.4', url: 'https://mods.seeruk.dev/mods/seers-metronome/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Nicks", version: '0.2.0+26.4', url: 'https://mods.seeruk.dev/mods/seers-nicks/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's PropSwap", version: '0.2.1+26.4', url: 'https://mods.seeruk.dev/mods/seers-propswap/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Resource Zones", version: '0.4.1+26.4', url: 'https://mods.seeruk.dev/mods/seers-resource-zones/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Shulkers", version: '0.2.1+26.4', url: 'https://mods.seeruk.dev/mods/seers-shulkers/', source: 'https://github.com/seeruk/bundle' },
+  { name: "Seer's Text", version: '0.2.0+26.4', url: 'https://mods.seeruk.dev/mods/seers-text/', source: 'https://github.com/seeruk/bundle' },
+  { name: 'ServerCore', version: '1.6.0+26.4', url: 'https://modrinth.com/mod/servercore', source: 'https://github.com/Wesley1808/ServerCore' },
+  { name: 'Servux', version: '0.13.1', url: 'https://modrinth.com/mod/servux', source: 'https://github.com/maruohon/servux' },
+  { name: 'Shear Item Frames', version: '1.3.5+mc26.1-26.4.1', url: 'https://modrinth.com/mod/shear-item-frames-continued', source: 'https://github.com/magor2345/shear-item-frames-continued' },
+  { name: 'Shulker Box Tooltip', version: '5.4.4+26.4', url: 'https://modrinth.com/mod/shulkerboxtooltip', source: 'https://github.com/MisterPeModder/ShulkerBoxTooltip' },
+  { name: 'Silence Mobs', version: '5.0', url: 'https://modrinth.com/mod/silence-mobs', source: 'https://github.com/Serilum/Silence-Mobs' },
+  { name: 'Simple Voice Chat', version: '2.6.28+26.4.1', url: 'https://modrinth.com/mod/simple-voice-chat', source: 'https://github.com/henkelmax/simple-voice-chat' },
+  { name: 'SkinShuffle', version: '2.16.1', url: 'https://modrinth.com/mod/skinshuffle', source: 'https://github.com/IMB11-Mods/JavaEditionMods' },
+  { name: 'spark', version: '1.10.203', url: 'https://modrinth.com/mod/spark', source: 'https://github.com/lucko/spark' },
+  { name: 'Status', version: '1.2.0+26.4', url: 'https://modrinth.com/mod/status', source: 'https://github.com/henkelmax/status' },
+  { name: 'Trade Cycling', version: '1.0.24+26.4.1', url: 'https://modrinth.com/mod/trade-cycling', source: 'https://github.com/henkelmax/trade-cycling' },
+  { name: 'Unplugged-AFK', version: '0.2.8', url: 'https://modrinth.com/mod/unplugged_afk', source: 'https://github.com/sakura-ryoko/unplugged_afk' },
+  { name: 'Very Many Players (VMP)', version: '0.2.0+beta.7.240+26.4', url: 'https://modrinth.com/mod/vmp-fabric', source: 'https://github.com/ishlandbukkit/VMP-fabric' },
+  { name: 'View Distance Fix', version: '1.0.2+26.4', url: 'https://modrinth.com/mod/view-distance-fix', source: 'https://github.com/henkelmax/view-distance-fix' },
+  { name: 'Villager Names', version: '9.0', url: 'https://modrinth.com/mod/villager-names-serilum', source: 'https://github.com/Serilum/Villager-Names' },
+  { name: 'Voice Chat Interaction', version: '1.0.8+26.4', url: 'https://modrinth.com/mod/voice-chat-interaction', source: 'https://github.com/henkelmax/voice-chat-interaction' },
+];
+
+const VT_DATAPACKS = 'https://vanillatweaks.net/picker/datapacks/';
+const VT_CRAFTING = 'https://vanillatweaks.net/picker/crafting-tweaks/';
+
+const DATAPACKS: Entry[] = [
+  { name: 'Anti Enderman Grief', version: '1.1.19', url: VT_DATAPACKS },
+  { name: 'Armor Statues', version: '2.8.25', url: VT_DATAPACKS },
+  { name: 'Custom Nether Portals', version: '2.3.22', url: VT_DATAPACKS },
+  { name: 'Double Shulker Shells', version: '1.3.19', url: VT_DATAPACKS },
+  { name: 'Dragon Drops', version: '1.3.19', url: VT_DATAPACKS },
+  { name: 'Fast Leaf Decay', version: '2.0.24', url: VT_DATAPACKS },
+  { name: 'Floating Item Display (by DRECUBED)', version: 'beta1.1.0', url: 'https://modrinth.com/datapack/floating-item-display' },
+  { name: 'Husks Drop Sand', version: '1.0.12', url: VT_DATAPACKS },
+  { name: 'Kill Empty Boats', version: '1.1.20', url: VT_DATAPACKS },
+  { name: 'Mini Blocks', version: '1.1.9', url: VT_DATAPACKS },
+  { name: 'More Effective Tools', version: '1.0.13', url: VT_DATAPACKS },
+  { name: 'More Mob Heads', version: '2.21.0', url: VT_DATAPACKS },
+  { name: 'Multiplayer Sleep', version: '2.6.19', url: VT_DATAPACKS },
+  { name: 'Nether Portal Coords', version: '1.1.19', url: VT_DATAPACKS },
+  { name: 'Painting Picker', version: '1.1.6', url: VT_DATAPACKS },
+  { name: 'Player Head Drops', version: '1.1.19', url: VT_DATAPACKS },
+  { name: 'Spectator Conduit Power', version: '1.1.19', url: VT_DATAPACKS },
+  { name: 'Spectator Night Vision', version: '1.1.19', url: VT_DATAPACKS },
+  { name: 'Track Raw Statistics', version: '1.7.15', url: VT_DATAPACKS },
+  { name: 'Track Statistics', version: '1.1.21', url: VT_DATAPACKS },
+  { name: 'Unlock All Recipes', version: '2.0.20', url: VT_DATAPACKS },
+  { name: 'Vanilla Tweaks Crafting Tweaks', version: 'c689947', url: VT_CRAFTING },
+  { name: 'Villager Death Messages', version: '1.2.21', url: VT_DATAPACKS },
+  { name: 'Villager Workstation Highlights', version: '1.1.19', url: VT_DATAPACKS },
+  { name: 'Wandering Trades', version: '1.7.19', url: VT_DATAPACKS },
+  { name: 'Wood Stripper', version: '1.0.3', url: VT_DATAPACKS },
+];
+---
+
+<DocsLayout
+  title="Full Mod & Datapack List"
+  section="Technical"
+  description="The complete list of every Fabric mod and datapack currently installed on Cubic Oasis, with links to their homepages and source repositories."
+  lead="Every mod and datapack installed on the server, their versions, and links to where they come from."
+>
+  <p>
+    Looking for what these actually do in game? Start at <a href="/whats-different/">What's Different</a>.
+    For Seer's mods, full docs live at{' '}
+    <a href="https://mods.seeruk.dev" target="_blank" rel="noopener">mods.seeruk.dev</a>.
+  </p>
+
+  <h2>Mods ({MODS.length})</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Mod</th>
+        <th>Version</th>
+        <th>Links</th>
+      </tr>
+    </thead>
+    <tbody>
+      {MODS.map((mod) => (
+        <tr>
+          <td>
+            {mod.url ? (
+              <a href={mod.url} target="_blank" rel="noopener">
+                <strong>{mod.name}</strong>
+              </a>
+            ) : (
+              <strong>{mod.name}</strong>
+            )}
+          </td>
+          <td><code>{mod.version}</code></td>
+          <td>
+            <span class="links-wrap">
+              {mod.url && (
+                <a href={mod.url} target="_blank" rel="noopener">
+                  {mod.url.includes('modrinth.com')
+                    ? 'Modrinth'
+                    : mod.url.includes('mods.seeruk.dev')
+                      ? 'Docs'
+                      : mod.url.includes('github.com')
+                        ? 'GitHub'
+                        : 'Homepage'}
+                </a>
+              )}
+              {mod.source && mod.source !== mod.url && (
+                <a href={mod.source} target="_blank" rel="noopener">
+                  {mod.source.includes('github.com')
+                    ? 'GitHub'
+                    : mod.source.includes('gitlab.com')
+                      ? 'GitLab'
+                      : mod.source.includes('codeberg.org')
+                        ? 'Codeberg'
+                        : 'Source'}
+                </a>
+              )}
+            </span>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Datapacks ({DATAPACKS.length})</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Datapack</th>
+        <th>Version</th>
+        <th>Links</th>
+      </tr>
+    </thead>
+    <tbody>
+      {DATAPACKS.map((pack) => (
+        <tr>
+          <td>
+            {pack.url ? (
+              <a href={pack.url} target="_blank" rel="noopener">
+                <strong>{pack.name}</strong>
+              </a>
+            ) : (
+              <strong>{pack.name}</strong>
+            )}
+          </td>
+          <td><code>{pack.version}</code></td>
+          <td>
+            <span class="links-wrap">
+              {pack.url && (
+                <a href={pack.url} target="_blank" rel="noopener">
+                  {pack.url.includes('modrinth.com') ? 'Modrinth' : 'Vanilla Tweaks'}
+                </a>
+              )}
+            </span>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</DocsLayout>
+
+<style>
+  .links-wrap {
+    display: inline-flex;
+    gap: 0.7rem;
+    white-space: nowrap;
+  }
+</style>

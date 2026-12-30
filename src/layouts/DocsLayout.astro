@@ -1,0 +1,247 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { DOCS_NAV, getPrevNext } from '../lib/nav.ts';
+
+interface Props {
+  title: string;
+  description?: string;
+  lead?: string;
+  section?: string;
+}
+
+const { title, description, lead, section } = Astro.props;
+const currentPath =
+  Astro.url.pathname === '/'
+    ? '/'
+    : Astro.url.pathname.endsWith('/')
+      ? Astro.url.pathname
+      : `${Astro.url.pathname}/`;
+const { prev, next } = getPrevNext(currentPath);
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <nav class="sidebar-nav">
+        {DOCS_NAV.map((group) => (
+          <div class="sidebar-group">
+            <div class="sidebar-heading">{group.title}</div>
+            <ul class="sidebar-list">
+              {group.items.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class:list={['sidebar-link', { 'is-active': currentPath === item.href }]}
+                    aria-current={currentPath === item.href ? 'page' : undefined}
+                  >
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
+
+    <article class="docs-content">
+      <header class="docs-header">
+        {section && <div class="docs-eyebrow">{section}</div>}
+        <h1 class="docs-title">{title}</h1>
+        {lead && <p class="docs-lead">{lead}</p>}
+      </header>
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      {(prev || next) && (
+        <nav class="docs-pager" aria-label="Page navigation">
+          {prev ? (
+            <a href={prev.href} class="pager-link pager-prev">
+              <span class="pager-label">Previous</span>
+              <span class="pager-title">{prev.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {next ? (
+            <a href={next.href} class="pager-link pager-next">
+              <span class="pager-label">Next</span>
+              <span class="pager-title">{next.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .docs-shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    gap: var(--space-10);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-12);
+    align-items: start;
+  }
+
+  .docs-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+    max-height: calc(100vh - var(--header-height) - var(--space-10));
+    overflow-y: auto;
+    padding-right: var(--space-2);
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .sidebar-heading {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-subtle);
+    padding: 0 0.65rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .sidebar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sidebar-link {
+    display: block;
+    padding: 0.4rem 0.65rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
+  }
+
+  .sidebar-link:hover {
+    color: var(--text);
+    background: var(--bg-hover);
+    text-decoration: none;
+  }
+
+  .sidebar-link.is-active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+
+  .docs-content {
+    min-width: 0;
+    max-width: 780px;
+  }
+
+  .docs-header {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .docs-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: var(--space-2);
+  }
+
+  .docs-title {
+    font-size: clamp(1.75rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  .docs-lead {
+    font-size: 1.04rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin: var(--space-3) 0 0;
+  }
+
+  .docs-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    text-decoration: none;
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+
+  .pager-link:hover {
+    border-color: var(--accent-border);
+    background: var(--bg-hover);
+    text-decoration: none;
+  }
+
+  .pager-next {
+    text-align: right;
+  }
+
+  .pager-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-subtle);
+  }
+
+  .pager-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  @media (max-width: 820px) {
+    .docs-shell {
+      grid-template-columns: 1fr;
+      padding-top: var(--space-6);
+    }
+
+    .docs-sidebar {
+      display: none;
+    }
+
+    .docs-pager {
+      grid-template-columns: 1fr;
+    }
+
+    .pager-next {
+      text-align: left;
+    }
+  }
+</style>

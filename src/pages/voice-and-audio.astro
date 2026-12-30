@@ -1,0 +1,64 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Voice & Audio"
+  section="Communication"
+  description="Proximity voice chat, sculk sensor voice interaction, and custom audio discs, note blocks, and goat horns."
+  lead="Proximity voice chat's optional, and you can also bring custom audio onto discs, note blocks, and goat horns."
+>
+  <h2>Simple Voice Chat</h2>
+  <p>
+    The server runs <a href="https://modrinth.com/mod/simple-voice-chat" target="_blank" rel="noopener">Simple Voice Chat</a>,
+    proxied through Velocity so it works automatically when you connect to{' '}
+    <code>play.cubicoasis.com</code>.
+  </p>
+  <ul>
+    <li><strong>Proximity range:</strong> <code>48</code> blocks normal, <code>24</code> blocks whispering</li>
+    <li><strong>Groups &amp; recording:</strong> Both enabled</li>
+    <li><strong>Proxy note:</strong> The Velocity proxy runs the Simple Voice Chat plugin so voice works seamlessly through it</li>
+    <li><strong>Setup &amp; keybinds:</strong> See the <a href="https://modrinth.com/mod/simple-voice-chat" target="_blank" rel="noopener">Simple Voice Chat Modrinth page</a></li>
+  </ul>
+
+  <h2>Voice Chat Interaction</h2>
+  <p>
+    <a href="https://modrinth.com/mod/voice-chat-interaction" target="_blank" rel="noopener">Voice Chat Interaction</a> lets talking near a sculk sensor trigger it (frequency <code>7</code>, threshold{' '}
+    <code>-50 dB</code>). Talking in groups, whispering, and sneaking won't set them off.
+  </p>
+
+  <h2>AudioPlayer</h2>
+  <p>
+    <a href="https://modrinth.com/mod/audioplayer" target="_blank" rel="noopener">AudioPlayer</a> lets you put custom audio on music discs, note blocks, and goat
+    horns. Both MP3 and WAV uploads are enabled (up to <code>50 MB</code> / <code>300</code>{' '}
+    seconds per import). Check its{' '}
+    <a href="https://modrinth.com/mod/audioplayer" target="_blank" rel="noopener">Modrinth page</a>{' '}
+    for upload and apply commands.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Default range</th>
+        <th>Max range</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Music disc</td>
+        <td><code>65</code> blocks</td>
+        <td><code>256</code> blocks</td>
+      </tr>
+      <tr>
+        <td>Note block</td>
+        <td><code>16</code> blocks</td>
+        <td><code>256</code> blocks</td>
+      </tr>
+      <tr>
+        <td>Goat horn</td>
+        <td><code>256</code> blocks</td>
+        <td><code>512</code> blocks</td>
+      </tr>
+    </tbody>
+  </table>
+</DocsLayout>

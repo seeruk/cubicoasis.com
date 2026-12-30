@@ -1,0 +1,71 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Chat & Discord"
+  section="Communication"
+  description="Chat formatting, item links, nicknames, No Chat Reports, and the two-way Discord bridge on Cubic Oasis."
+  lead="Chat stays close to Vanilla, with safe formatting, nicknames, and a two-way bridge to Discord."
+>
+  <h2>In-Game Chat Formatting</h2>
+  <p>
+    <a href="https://mods.seeruk.dev/mods/seers-chat/" target="_blank" rel="noopener">Seer's Chat</a>{' '}
+    runs with its default settings. You can use safe{' '}
+    <a href="https://placeholders.pb4.eu/user/text-format/" target="_blank" rel="noopener">Text Placeholder API</a>{' '}
+    tags for colours, bold, italics, and more in chat, <code>/me</code>, and <code>/msg</code>.
+    There are also item links and utility tags like <code>&lt;pos&gt;</code> and{' '}
+    <code>&lt;biome&gt;</code>. Check the{' '}
+    <a href="https://mods.seeruk.dev/mods/seers-chat/" target="_blank" rel="noopener">Seer's Chat docs</a>{' '}
+    for the full list.
+  </p>
+
+  <h2>Nicknames</h2>
+  <p>
+    <a href="https://mods.seeruk.dev/mods/seers-nicks/" target="_blank" rel="noopener">Seer's Nicks</a>{' '}
+    lets anyone set a coloured nickname. Nicknames always start with <code>≈</code> in chat and the
+    tab list so it's clear who's using one, and hovering over a nickname shows their real username.
+    Overhead name tags stay unchanged. See the{' '}
+    <a href="https://mods.seeruk.dev/mods/seers-nicks/" target="_blank" rel="noopener">Seer's Nicks docs</a>{' '}
+    for commands and formatting rules.
+  </p>
+
+  <h2>Discord Bridge</h2>
+  <p>
+    <a href="https://mods.seeruk.dev/mods/seers-discord/" target="_blank" rel="noopener">Seer's Discord</a>{' '}
+    bridges chat and events between the server and Discord. See its{' '}
+    <a href="https://mods.seeruk.dev/mods/seers-discord/" target="_blank" rel="noopener">docs</a>{' '}
+    for full formatting and relay details.
+  </p>
+  <ul>
+    <li><strong>Two-way chat:</strong> Messages and <code>/me</code> emotes relay both ways, with nicknames and linked item tooltips shown as Discord embeds.</li>
+    <li><strong>Events relayed:</strong> Joins, leaves, deaths, advancements, AFK changes, server start/stop, new <em>Cubic Weekly Herald</em> issues, leaderboard changes and winners, and resource zone resets.</li>
+    <li><strong>Replies &amp; attachments:</strong> Discord replies show a <code>➥</code> hover indicator in game, and images, files, stickers, and spoilers come through safely.</li>
+  </ul>
+
+  <h3>Discord Slash Commands</h3>
+  <p>Replies are private, so only the person who ran the command sees them.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Command</th>
+        <th>What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>/players</code> (or <code>/playerlist</code>)</td>
+        <td>Shows who's currently online.</td>
+      </tr>
+      <tr>
+        <td><code>/status</code></td>
+        <td>Shows current server health (TPS/MSPT).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>No Chat Reports</h2>
+  <p>
+    <a href="https://modrinth.com/mod/no-chat-reports" target="_blank" rel="noopener">No Chat Reports</a> is turned on server-side to strip chat signing, and you don't need it installed on your client to join.
+  </p>
+</DocsLayout>

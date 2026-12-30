@@ -1,0 +1,67 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Mobs & Villagers"
+  section="Gameplay Changes"
+  description="Villager names, trade cycling, lobotomised villagers, mob drops, heads, phantoms, silencing mobs, and Let Me Despawn."
+  lead="Small quality-of-life changes for villagers, mob drops, heads, and a couple of optimisations that affect mob behaviour."
+>
+  <h2>Villagers</h2>
+  <ul>
+    <li><a href="https://modrinth.com/mod/villager-names-serilum" target="_blank" rel="noopener">Villager Names</a>: Gives villagers (including modded ones) random names and shows their profession on the trade screen.</li>
+    <li><a href="https://modrinth.com/mod/trade-cycling" target="_blank" rel="noopener">Trade Cycling</a>: Lets you cycle a villager's un-traded offers without breaking and replacing the workstation.</li>
+    <li>
+      <strong>Villager Workstation Highlights (datapack):</strong> Highlights a villager's linked
+      workstation so you can tell who owns what.
+      <ul>
+        <li>Stand near a villager and run <code>/trigger vwh_findStation</code>.</li>
+      </ul>
+    </li>
+    <li><strong>Villager Death Messages (datapack):</strong> Broadcasts a chat message if a villager dies.</li>
+    <li>
+      <a href="https://mods.seeruk.dev/mods/seers-leashables/" target="_blank" rel="noopener">Seer's Leashables</a>:{' '}
+      Lets you put leads on villagers (it's only for villagers at the moment).
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/servercore" target="_blank" rel="noopener">ServerCore</a> <code>lobotomize-villagers</code> (performance): Villagers stuck
+      in a 1×1 space tick every <code>20</code> ticks instead of every tick to cut down lag.
+      Normal free-roaming villagers aren't affected.
+    </li>
+  </ul>
+
+  <h2>Mob Drops &amp; Heads</h2>
+  <ul>
+    <li><strong>Double Shulker Shells (datapack):</strong> Every shulker drops 2 shells.</li>
+    <li><strong>Dragon Drops (datapack):</strong> Respawned Ender Dragons drop an elytra and dragon egg.</li>
+    <li><strong>Husks Drop Sand (datapack):</strong> Husks drop sand when killed.</li>
+    <li><strong>More Mob Heads (datapack):</strong> Mobs have a chance to drop their heads.</li>
+    <li><strong>Player Head Drops (datapack):</strong> Players drop their head on PvP kills.</li>
+  </ul>
+
+  <h2>Behaviour &amp; Controls</h2>
+  <ul>
+    <li><strong>Anti Enderman Grief (datapack):</strong> Endermen won't pick up or move blocks.</li>
+    <li>
+      <a href="https://modrinth.com/mod/phantom-spawning" target="_blank" rel="noopener">Phantom Spawning</a>: Any player can toggle whether phantoms spawn for them
+      (no admin needed).
+      <ul>
+        <li><code>/phantomspawning toggle</code> (or <code>enable</code> / <code>disable</code>).</li>
+        <li>Check its <a href="https://modrinth.com/mod/phantom-spawning" target="_blank" rel="noopener">Modrinth page</a> for more details.</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/silence-mobs" target="_blank" rel="noopener">Silence Mobs</a>: Hold a stick and run <code>/silencestick</code> to silence a
+      mob (it'll rename the mob to <em>Silenced Entity</em>; boss bars still show normally).
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/lmd" target="_blank" rel="noopener">Let Me Despawn</a> (performance): Mobs that pick up dropped items can still
+      despawn naturally instead of piling up forever and eating the mob cap.
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/carpet" target="_blank" rel="noopener">Carpet</a> <code>lagFreeSpawning</code> (performance): Optimises natural mob
+      spawning checks without changing normal farm behaviour.
+    </li>
+  </ul>
+</DocsLayout>

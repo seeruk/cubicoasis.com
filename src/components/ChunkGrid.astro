@@ -1,0 +1,215 @@
+<div class="chunk-bg" aria-hidden="true">
+  <canvas id="chunk-grid-canvas"></canvas>
+</div>
+
+<script is:inline>
+  (() => {
+    const canvas = document.getElementById('chunk-grid-canvas');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const CELL = 26;
+    const GAP = 2;
+    const INTRO_KEY = 'cubic-chunks-intro-played';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let skipIntro = false;
+    try {
+      skipIntro = window.sessionStorage.getItem(INTRO_KEY) === '1';
+      if (!skipIntro) {
+        window.sessionStorage.setItem(INTRO_KEY, '1');
+      }
+    } catch {
+      // Ignore storage failures in restricted browsing contexts
+    }
+    let width = 0;
+    let height = 0;
+    let cols = 0;
+    let rows = 0;
+    let centerCol = 0;
+    let centerRow = 0;
+    let raf = 0;
+    let lastTick = 0;
+    let elapsed = 0;
+
+    // Sky blue water, grass green, and warm sand tones
+    const TONES_DARK = [
+      [92, 180, 242],  // sky / water
+      [126, 194, 98],  // grass
+      [96, 160, 74],   // dark grass
+      [226, 192, 122], // sand
+      [112, 130, 144], // stone
+    ];
+    const TONES_LIGHT = [
+      [29, 117, 184],
+      [63, 125, 41],
+      [48, 98, 32],
+      [178, 136, 56],
+      [96, 114, 128],
+    ];
+
+    let chunks = [];
+
+    function hash(x, y) {
+      const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+      return n - Math.floor(n);
+    }
+
+    function pickTone(c, r) {
+      const n = hash(c, r);
+      const n2 = hash(Math.floor(c / 2), Math.floor(r / 2));
+      if (n2 < 0.24) return 0; // water pockets
+      if (n < 0.42) return 1;  // grass
+      if (n < 0.65) return 2;  // dark grass
+      if (n < 0.84) return 3;  // sand
+      return 4;                // stone
+    }
+
+    function initChunks() {
+      chunks = [];
+      centerCol = Math.floor(cols / 2);
+      centerRow = Math.floor(rows / 2);
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const dx = c - centerCol;
+          const dy = r - centerRow;
+          const dist = Math.max(Math.abs(dx), Math.abs(dy));
+          const jitter = hash(c + 11, r + 37) * 320;
+          chunks.push({
+            col: c,
+            row: r,
+            dist,
+            tone: pickTone(c, r),
+            delay: skipIntro ? 0 : dist * 130 + jitter,
+            alpha: skipIntro ? 0.1 + hash(c + 5, r + 9) * 0.09 : 0,
+            target: 0.1 + hash(c + 5, r + 9) * 0.09,
+            shimmerTimer: 2200 + hash(c + 23, r + 7) * 5200,
+          });
+        }
+      }
+    }
+
+    function palette() {
+      const light = document.documentElement.dataset.theme === 'light';
+      return {
+        tones: light ? TONES_LIGHT : TONES_DARK,
+        grid: light ? 'rgba(19, 28, 35, 0.045)' : 'rgba(238, 243, 247, 0.032)',
+        head: light ? 'rgba(19, 28, 35, 0.18)' : 'rgba(238, 243, 247, 0.2)',
+      };
+    }
+
+    function resize() {
+      const rect = canvas.parentElement?.getBoundingClientRect();
+      if (!rect) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextWidth = Math.max(1, Math.round(rect.width));
+      const nextHeight = Math.max(1, Math.round(rect.height));
+      if (nextWidth === width && nextHeight === height) return;
+      width = nextWidth;
+      height = nextHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+      cols = Math.ceil(width / CELL);
+      rows = Math.ceil(height / CELL);
+      initChunks();
+      if (reduceMotion) drawStatic();
+    }
+
+    function drawStatic() {
+      const pal = palette();
+      ctx.clearRect(0, 0, width, height);
+      const size = CELL - GAP;
+      for (const ch of chunks) {
+        if (ch.dist > 11) continue;
+        const [r, g, b] = pal.tones[ch.tone];
+        const fade = Math.max(0.25, 1 - ch.dist / 13);
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(ch.target * fade).toFixed(4)})`;
+        ctx.fillRect(ch.col * CELL, ch.row * CELL, size, size);
+      }
+    }
+
+    function frame(now) {
+      const dt = Math.min(64, now - (lastTick || now));
+      lastTick = now;
+      elapsed += dt;
+
+      const pal = palette();
+      const size = CELL - GAP;
+      ctx.clearRect(0, 0, width, height);
+
+      for (const ch of chunks) {
+        if (elapsed < ch.delay) {
+          ctx.fillStyle = pal.grid;
+          ctx.fillRect(ch.col * CELL, ch.row * CELL, size, size);
+          continue;
+        }
+
+        const age = elapsed - ch.delay;
+        if (!skipIntro && age < 190) {
+          const pop = 1 - age / 190;
+          ctx.fillStyle = pal.head;
+          ctx.globalAlpha = pop * 0.5;
+          ctx.fillRect(ch.col * CELL, ch.row * CELL, size, size);
+          ctx.globalAlpha = 1;
+        }
+
+        ch.shimmerTimer -= dt;
+        if (ch.shimmerTimer <= 0) {
+          ch.shimmerTimer = 2800 + Math.random() * 6500;
+          ch.target = 0.08 + Math.random() * 0.14;
+        }
+
+        ch.alpha += (ch.target - ch.alpha) * Math.min(1, dt / 600);
+        const [r, g, b] = pal.tones[ch.tone];
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${ch.alpha.toFixed(4)})`;
+        ctx.fillRect(ch.col * CELL, ch.row * CELL, size, size);
+      }
+
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' && canvas.parentElement
+        ? new ResizeObserver(resize)
+        : null;
+    if (resizeObserver && canvas.parentElement) {
+      resizeObserver.observe(canvas.parentElement);
+    }
+
+    const observer = new MutationObserver(() => {
+      if (reduceMotion) drawStatic();
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    if (!reduceMotion) {
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('pagehide', () => {
+      window.cancelAnimationFrame(raf);
+      observer.disconnect();
+      resizeObserver?.disconnect();
+    });
+  })();
+</script>
+
+<style>
+  .chunk-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse 84% 86% at 50% 42%, black 20%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 84% 86% at 50% 42%, black 20%, transparent 82%);
+  }
+
+  #chunk-grid-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+</style>

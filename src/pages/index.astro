@@ -1,0 +1,390 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChunkGrid from '../components/ChunkGrid.astro';
+import { CopyButton } from '../components/CopyButton';
+import { ServerStatus } from '../components/ServerStatus';
+import { DOCS_NAV } from '../lib/nav.ts';
+
+const SERVER_ADDRESS = 'play.cubicoasis.com';
+---
+
+<BaseLayout
+  title="Cubic Oasis"
+  description="Everything you need to know about the Cubic Oasis Minecraft server: settings, mods, datapacks, and shared spots."
+>
+  <section class="hero">
+    <ChunkGrid />
+    <div class="container hero-inner">
+      <img
+        src="/server-icon.png"
+        alt="Cubic Oasis server icon"
+        width="84"
+        height="84"
+        class="hero-logo"
+      />
+      <h1>Cubic Oasis</h1>
+      <p class="hero-copy">
+        A private, Vanilla-focused SMP, lightly inspired by Hermitcraft. It's built around a
+        relaxed but authentic survival experience, with a handful of Vanilla+ tweaks and mods.
+      </p>
+      <div class="hero-actions">
+        <div class="address-pill">
+          <code class="address-code">{SERVER_ADDRESS}</code>
+          <CopyButton client:load text={SERVER_ADDRESS} label="Copy" />
+        </div>
+        <a href="https://map.cubicoasis.com" class="btn btn-primary" target="_blank" rel="noopener">
+          Open the map
+        </a>
+        <a href="/whats-different/" class="quiet-link">Browse the docs</a>
+      </div>
+      <ServerStatus client:load address={SERVER_ADDRESS} />
+    </div>
+  </section>
+
+  <div class="container home-body">
+    <section class="stats-strip" aria-label="Server summary">
+      <div class="card stat">
+        <span class="stat-label">Version</span>
+        <span class="stat-value">Java Edition 26.4</span>
+        <span class="stat-note">Fabric server, works with Vanilla clients</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">Game mode</span>
+        <span class="stat-value">Survival (Hard)</span>
+        <span class="stat-note">One-player sleep, PvP on</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">Access</span>
+        <span class="stat-value">Invite only</span>
+        <span class="stat-note">Whitelist on, no public applications</span>
+      </div>
+    </section>
+
+    <section class="quick-paths" aria-label="Quick links">
+      <a href="/whats-different/" class="card path-card path-sky">
+        <span class="badge badge-accent">Vanilla+</span>
+        <h2>What's different from Vanilla?</h2>
+        <p>
+          Take a quick tour of the tweaks, custom recipes, mob changes, and extras running on the
+          server, grouped by what they actually change.
+        </p>
+        <span class="path-cta">See what's different</span>
+      </a>
+
+      <a href="/client-mods/" class="card path-card path-grass">
+        <span class="badge badge-grass">Optional extras</span>
+        <h2>Supported client-side mods</h2>
+        <p>
+          You don't need any mods to play, but things like Simple Voice Chat, Distant Horizons,
+          Jade, and Shulker Box Tooltip make life easier.
+        </p>
+        <span class="path-cta path-cta-grass">See client recommendations</span>
+      </a>
+    </section>
+
+    <section class="docs-index" aria-label="Documentation sections">
+      <div class="section-head">
+        <h2 class="eyebrow">Everything in the docs</h2>
+      </div>
+      <div class="doc-grid">
+        {DOCS_NAV.flatMap((group) =>
+          group.items
+            .filter((item) => item.href !== '/')
+            .map((item) => (
+              <a href={item.href} class="doc-card">
+                <div class="doc-card-title">{item.title}</div>
+                <p class="doc-card-desc">{item.description}</p>
+              </a>
+            )),
+        )}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    padding: clamp(3.5rem, 8vw, 5.5rem) 0 clamp(2.8rem, 6vw, 4.25rem);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-4);
+  }
+
+  .hero-inner::before {
+    content: '';
+    position: absolute;
+    inset: -2.25rem 50% -2.25rem;
+    transform: translateX(-50%);
+    width: min(760px, 110%);
+    background: radial-gradient(
+      ellipse 56% 58% at 50% 50%,
+      color-mix(in srgb, var(--bg) 82%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 52%, transparent) 55%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .hero-logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 14px;
+    image-rendering: pixelated;
+    display: block;
+    filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.34));
+    border: 1px solid var(--border-strong);
+    margin-bottom: var(--space-1);
+  }
+
+  .hero-inner h1 {
+    margin: 0;
+    font-size: clamp(2.05rem, 4.6vw, 3.15rem);
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    max-width: 18ch;
+  }
+
+  .hero-copy {
+    margin: 0;
+    font-size: 1.03rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--text) 90%, var(--text-muted));
+    max-width: 56ch;
+    text-shadow: 0 1px 12px color-mix(in srgb, var(--bg) 70%, transparent);
+  }
+
+  .hero-actions {
+    margin-top: var(--space-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .address-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.24rem 0.26rem 0.24rem 0.78rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+  }
+
+  .address-code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .quiet-link {
+    font-size: 0.89rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 0.25rem 0.35rem;
+  }
+
+  .quiet-link:hover {
+    color: var(--text);
+  }
+
+  :global(.server-status) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 1.4rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  :global(.status-dot) {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  :global(.server-status.is-loading .status-dot) {
+    background: var(--text-subtle);
+    animation: status-pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes status-pulse {
+    0%, 100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.server-status.is-loading .status-dot) {
+      animation: none;
+    }
+  }
+
+  :global(.server-status.is-online .status-dot) {
+    background: var(--grass);
+    box-shadow: 0 0 0 3px var(--grass-soft);
+  }
+
+  :global(.server-status.is-offline .status-dot) {
+    background: var(--danger);
+    box-shadow: 0 0 0 3px var(--danger-soft);
+  }
+
+  .home-body {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .stat {
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.73rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-subtle);
+  }
+
+  .stat-value {
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+
+  .stat-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .stat-seed :global(.seed-trigger) {
+    margin-block: 0.12rem;
+  }
+
+  .quick-paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .path-card {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+
+  .path-card:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+
+  .path-sky {
+    background: linear-gradient(135deg, var(--accent-soft), transparent 62%), var(--bg-surface);
+    border-color: var(--accent-border);
+  }
+
+  .path-sky:hover {
+    border-color: var(--accent);
+  }
+
+  .path-grass {
+    background: linear-gradient(135deg, var(--grass-soft), transparent 62%), var(--bg-surface);
+    border-color: var(--grass-border);
+  }
+
+  .path-grass:hover {
+    border-color: var(--grass);
+  }
+
+  .path-card h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .path-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .path-cta {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .path-cta-grass {
+    color: var(--grass);
+  }
+
+  .docs-index {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-subtle);
+  }
+
+  @media (max-width: 720px) {
+    .stats-strip,
+    .quick-paths {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

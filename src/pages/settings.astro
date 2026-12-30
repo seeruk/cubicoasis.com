@@ -1,0 +1,174 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { SeedSpoiler } from '../components/SeedSpoiler';
+
+const WORLD_SEED = '4962685314385575976';
+---
+
+<DocsLayout
+  title="Settings & Seed"
+  section="Technical"
+  description="Non-default server.properties values, Minecraft game rules, Carpet rules, and the spoilered world seed."
+  lead="Every notable setting that differs from stock Vanilla defaults, pulled straight from the server config."
+>
+  <h2>Key <code>server.properties</code> Values</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Value</th>
+        <th>Why it matters</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>difficulty</code></td>
+        <td><code>hard</code></td>
+        <td>Full hard-mode combat, zombie door breaking, and 100% villager zombification.</td>
+      </tr>
+      <tr>
+        <td><code>view-distance</code></td>
+        <td><code>12</code></td>
+        <td>Chunks sent visually around each player.</td>
+      </tr>
+      <tr>
+        <td><code>simulation-distance</code></td>
+        <td><code>8</code></td>
+        <td>Chunks actively ticked (mobs, crops, redstone) around each player.</td>
+      </tr>
+      <tr>
+        <td><code>spawn-protection</code></td>
+        <td><code>0</code></td>
+        <td>No Vanilla spawn protection radius blocking builds near world spawn.</td>
+      </tr>
+      <tr>
+        <td><code>max-players</code></td>
+        <td><code>64</code></td>
+        <td>Generous player cap (the server's invite-only).</td>
+      </tr>
+      <tr>
+        <td><code>white-list</code></td>
+        <td><code>true</code></td>
+        <td>Whitelist required to join (<code>enforce-whitelist</code> is <code>false</code>).</td>
+      </tr>
+      <tr>
+        <td><code>allow-flight</code></td>
+        <td><code>false</code></td>
+        <td>Standard anti-flight kick (normal elytra and levitation aren't affected).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Notable Game Rules</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Game Rule</th>
+        <th>Value</th>
+        <th>Effect</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>players_sleeping_percentage</code></td>
+        <td><code>0</code></td>
+        <td>One player sleeping skips the night (AFK players are ignored too).</td>
+      </tr>
+      <tr>
+        <td><code>fire_spread_radius_around_player</code></td>
+        <td><code>0</code></td>
+        <td>Fire won't spread to nearby blocks.</td>
+      </tr>
+      <tr>
+        <td><code>tnt_explosion_drop_decay</code></td>
+        <td><code>0</code></td>
+        <td>TNT drops 100% of broken blocks instead of losing some to decay.</td>
+      </tr>
+      <tr>
+        <td><code>keep_inventory</code></td>
+        <td><code>false</code></td>
+        <td>Standard Vanilla death drops.</td>
+      </tr>
+      <tr>
+        <td><code>mob_griefing</code></td>
+        <td><code>true</code></td>
+        <td>Vanilla mob griefing (except endermen, disabled by datapack).</td>
+      </tr>
+      <tr>
+        <td><code>locator_bar</code></td>
+        <td><code>true</code></td>
+        <td>Player locator bar's turned on.</td>
+      </tr>
+      <tr>
+        <td><code>pvp</code></td>
+        <td><code>true</code></td>
+        <td>PvP is enabled.</td>
+      </tr>
+      <tr>
+        <td><code>elytratrails:enable_trails</code> / <code>enable_twirls</code></td>
+        <td><code>true</code></td>
+        <td>Elytra Trails visuals and twirls are turned on.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Carpet Rules (<code>carpet.conf</code>)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Rule</th>
+        <th>Value</th>
+        <th>Effect</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>fastRedstoneDust</code></td>
+        <td><code>true</code></td>
+        <td>Cuts redstone dust lag while keeping standard timing.</td>
+      </tr>
+      <tr>
+        <td><code>placementRotationFix</code></td>
+        <td><code>true</code></td>
+        <td>Fixes directional block placement issues for players with higher ping.</td>
+      </tr>
+      <tr>
+        <td><code>lightningKillsDropsFix</code></td>
+        <td><code>true</code></td>
+        <td>Stops lightning from immediately destroying drops from mobs it kills.</td>
+      </tr>
+      <tr>
+        <td><code>lagFreeSpawning</code></td>
+        <td><code>true</code></td>
+        <td>Optimises natural mob spawning checks.</td>
+      </tr>
+      <tr>
+        <td><code>flippinCactus</code></td>
+        <td><code>true</code></td>
+        <td>Right-clicking a block with a cactus flips or rotates it.</td>
+      </tr>
+      <tr>
+        <td><code>defaultLoggers</code></td>
+        <td><code>tps</code></td>
+        <td>Default Carpet logger for operators.</td>
+      </tr>
+      <tr>
+        <td><code>optimizedTNT</code></td>
+        <td><code>false</code></td>
+        <td>Leaves TNT behaviour standard Vanilla.</td>
+      </tr>
+      <tr>
+        <td><code>movableAmethyst</code></td>
+        <td><code>false</code></td>
+        <td>Budding amethyst stays immovable.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>World Seed</h2>
+  <p>
+    If you need the seed for external tools or checking biomes, you can reveal it here. It's
+    behind a quick confirmation so nobody accidentally spoils exploration.
+  </p>
+  <SeedSpoiler client:load seed={WORLD_SEED} triggerLabel="Reveal world seed" triggerClass="btn seed-trigger" />
+</DocsLayout>

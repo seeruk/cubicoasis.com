@@ -1,0 +1,77 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Building & Decoration"
+  section="Gameplay Changes"
+  description="PropSwap, armour stands, item frames, paintings, mini blocks, map art, and block-rotation tweaks on Cubic Oasis."
+  lead="Tools and datapacks that give builders a bit more control without drifting away from Vanilla."
+>
+  <h2>Block Tweaking &amp; Placement</h2>
+  <ul>
+    <li>
+      <a href="https://mods.seeruk.dev/mods/seers-propswap/" target="_blank" rel="noopener">Seer's PropSwap</a>:{' '}
+      Debug-stick-style block tweaking with regular tools. Unlink fences and glass panes, flip
+      stairs or barrels, toggle lit furnaces, split beds, and lock your edits so nearby updates
+      don't undo them. It starts turned off when you join and switches back off after 5 minutes
+      idle. (There's also an optional client mod to reduce flicker.)
+      <ul>
+        <li>See the <a href="https://mods.seeruk.dev/mods/seers-propswap/" target="_blank" rel="noopener">PropSwap docs</a> for the toggle command and controls.</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/carpet" target="_blank" rel="noopener">Carpet</a> <code>flippinCactus</code>: Right-clicking a block with a cactus
+      flips or rotates it.
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/carpet" target="_blank" rel="noopener">Carpet</a> <code>placementRotationFix</code>: Fixes directional block placement
+      quirks when you've got higher ping.
+    </li>
+  </ul>
+
+  <h2>Armour Stands, Frames &amp; Displays</h2>
+  <ul>
+    <li>
+      <a href="https://modrinth.com/mod/armor-poser" target="_blank" rel="noopener">Armor Poser</a>: Shift + right-click an armour stand to open a posing GUI (name
+      tags, scrolling angles, scaling from <code>0.0625</code> to <code>10.0</code>). No OP
+      restrictions are turned on.
+    </li>
+    <li>
+      <strong>Armor Statues (datapack):</strong> The Vanilla Tweaks book-based armour stand
+      customiser is also installed alongside Armor Poser.
+      <ul>
+        <li><code>/trigger as_trigger</code> to get the book.</li>
+        <li><code>/trigger as_help</code> for usage help.</li>
+        <li><code>/trigger if_invisible</code> for invisible item frames.</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/shear-item-frames-continued" target="_blank" rel="noopener">Shear Item Frames</a>: Use shears on item frames in survival to toggle
+      invisibility.
+    </li>
+    <li>
+      <a href="https://modrinth.com/datapack/floating-item-display" target="_blank" rel="noopener">Floating Item Display</a> (datapack): Helps place floating item display entities
+      for decorative builds.
+    </li>
+  </ul>
+
+  <h2>Art, Heads &amp; Mini Blocks</h2>
+  <ul>
+    <li>
+      <strong>Painting Picker (datapack):</strong> Put a painting into a stonecutter to pick the
+      exact variant you want instead of placing and breaking them until it turns up.
+    </li>
+    <li>
+      <strong>Mini Blocks &amp; Wandering Trades (datapacks):</strong> Extra decorative mini block
+      heads and player-head trades via Wandering Traders.
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/image2map" target="_blank" rel="noopener">Image2Map</a>: Turns images from a URL into in-game maps (max size <code>2048</code>,
+      local files disabled).
+      <ul>
+        <li>Check its <a href="https://modrinth.com/mod/image2map" target="_blank" rel="noopener">Modrinth page</a> for command syntax.</li>
+      </ul>
+    </li>
+  </ul>
+</DocsLayout>
