@@ -8,7 +8,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { DOCS_NAV } from '../lib/nav.ts';
-import { buildFaviconDataUrl, loadIcon } from '../lib/icons.ts';
+import { loadIcon } from '../lib/icons.ts';
 
 interface Props {
   title: string;
@@ -25,8 +25,6 @@ const {
 const fullTitle = title === 'Cubic Oasis' ? 'Cubic Oasis' : `${title} · Cubic Oasis`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://cubicoasis.com');
 const ogImageUrl = new URL('/server-icon.png', Astro.site ?? 'https://cubicoasis.com');
-const faviconIcon = loadIcon('island', 'compass');
-const faviconHref = buildFaviconDataUrl(faviconIcon);
 const externalLinkIcon = loadIcon('external-link');
 const sunIcon = loadIcon('sun');
 const moonIcon = loadIcon('moon');
@@ -62,7 +60,8 @@ const isDocsPage = currentPath !== '/' && currentPath !== '/404/';
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <script is:inline>
       (() => {
         const stored = localStorage.getItem('cubic-theme');

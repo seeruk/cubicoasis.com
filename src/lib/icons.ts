@@ -17,7 +17,7 @@ export function loadIcon(name: string, fallback = 'compass'): string {
     .trim();
 }
 
-export function buildFaviconDataUrl(symbolInner: string, colour = '#5cb4f2'): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 20 20"><g fill="${colour}">${symbolInner}</g></svg>`;
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+export function buildFaviconSvg(symbolInner: string, colour = '#5cb4f2', size?: number): string {
+  const sizeAttrs = size ? ` width="${size}" height="${size}"` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 20 20"${sizeAttrs} shape-rendering="crispEdges"><g fill="${colour}">${symbolInner}</g></svg>`;
 }
